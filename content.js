@@ -12,16 +12,116 @@ window.PLAN = {
           "materials": [
             2
           ],
-          "showRole": false
+          "showRole": false,
+          "steps": [
+            [
+              10,
+              "Einführung in Szenario und Spielregeln"
+            ],
+            [
+              8,
+              "Szenario lesen und Streitfrage formulieren"
+            ],
+            [
+              5,
+              "Streitfragen zu zweit vergleichen"
+            ],
+            [
+              7,
+              "Gemeinsame Streitfrage festhalten und Rollenlinks öffnen"
+            ]
+          ]
         },
         {
-          "title": "Dein Mandat klären",
+          "title": "Dein Mandat und die erste Beratung vorbereiten",
           "min": 20,
-          "task": "Lies deine Rollenkarte. Lege im PGW-Heft oder auf einem Blatt dein Spielprotokoll an. Schreib den Rollennamen als Überschrift und halte darunter fest, wen du vertrittst, was du erreichen willst und warum. Bewahre das Protokoll bei deinen PGW-Unterlagen auf und bring es zu jeder Doppelstunde mit.",
-          "product": "Dein erster Eintrag: Wen vertrete ich? Was will ich in der gemeinsamen Streitfrage erreichen? Warum ist das für meine Rolle wichtig?",
+          "task": "Lies deine Rollenkarte. Lege im PGW-Heft oder auf einem Blatt dein Spielprotokoll an. Schreib den Rollennamen als Überschrift und halte darunter fest, wen du vertrittst, was du erreichen willst und warum. Bewahre das Protokoll bei deinen PGW-Unterlagen auf und bring es zu jeder Doppelstunde mit. Notiere außerdem, welche Frage du der SPD bei der Vorstellung stellen könntest.",
+          "product": "Dein Rollenmandat in drei Sätzen und eine mögliche Frage an die SPD.",
           "materials": [
             6
-          ]
+          ],
+          "steps": [
+            [
+              8,
+              "Rollenkarte lesen"
+            ],
+            [
+              6,
+              "Mandat ins Spielprotokoll schreiben"
+            ],
+            [
+              6,
+              "Eine mögliche Forderung und einen Gesprächspartner notieren"
+            ]
+          ],
+          "roleWork": {
+            "59": {
+              "task": "Lies deine Rollenkarte und lege dein Spielprotokoll im PGW-Heft oder auf einem Blatt an. Lies den Entwurf auf S. 32 und prüfe § 5 im Vergleich zu S. 31. Kläre mit Pandel und Rothe, welche Änderung sich aus der Vorlage belegen lässt und wie ihr sie im Ausschuss erklärt. Du stellst den Entwurf in höchstens zwei Minuten vor. Probt euren Einstieg einmal kurz. Bring dein Spielprotokoll zu jeder Doppelstunde mit.",
+              "product": "Dein Mandat und Stichpunkte für zwei Minuten: Anlass, zentrale Änderung und betroffene Gruppe.",
+              "materials": [
+                3,
+                4
+              ],
+              "steps": [
+                [
+                  6,
+                  "Rollenkarte lesen und Mandat ins Spielprotokoll schreiben"
+                ],
+                [
+                  7,
+                  "Arbeitsabschnitt auf S. 31 und 32 vergleichen"
+                ],
+                [
+                  7,
+                  "SPD-intern abstimmen und Kurzbeitrag einmal anspielen"
+                ]
+              ]
+            },
+            "60": {
+              "task": "Lies deine Rollenkarte und lege dein Spielprotokoll im PGW-Heft oder auf einem Blatt an. Vergleiche § 10 zur Familienversicherung auf S. 31 und 32. Prüfe, welche Änderung du tatsächlich aus den Texten ablesen kannst. Stimme mit Spruch und Rothe einen möglichen Ergänzungssatz ab. Bring dein Spielprotokoll zu jeder Doppelstunde mit.",
+              "product": "Dein Mandat und eine vorbereitete Ergänzung oder offene Frage zur Familienversicherung.",
+              "materials": [
+                3,
+                4
+              ],
+              "steps": [
+                [
+                  6,
+                  "Rollenkarte lesen und Mandat ins Spielprotokoll schreiben"
+                ],
+                [
+                  7,
+                  "Arbeitsabschnitt auf S. 31 und 32 vergleichen"
+                ],
+                [
+                  7,
+                  "SPD-intern abstimmen und Kurzbeitrag einmal anspielen"
+                ]
+              ]
+            },
+            "61": {
+              "task": "Lies deine Rollenkarte und lege dein Spielprotokoll im PGW-Heft oder auf einem Blatt an. Vergleiche § 6 zur Versicherungsfreiheit auf S. 31 und 32. Prüfe, für wen der Entwurf die Regeln ändern würde. Stimme mit Spruch und Pandel einen Ergänzungssatz ab. Bring dein Spielprotokoll zu jeder Doppelstunde mit.",
+              "product": "Dein Mandat und eine vorbereitete Ergänzung zu den betroffenen Gruppen.",
+              "materials": [
+                3,
+                4
+              ],
+              "steps": [
+                [
+                  6,
+                  "Rollenkarte lesen und Mandat ins Spielprotokoll schreiben"
+                ],
+                [
+                  7,
+                  "Arbeitsabschnitt auf S. 31 und 32 vergleichen"
+                ],
+                [
+                  7,
+                  "SPD-intern abstimmen und Kurzbeitrag einmal anspielen"
+                ]
+              ]
+            }
+          }
         },
         {
           "title": "Erste Beratung im Ausschuss",
@@ -97,15 +197,15 @@ window.PLAN = {
               "product": "Eine Folge des Entwurfs aus deiner Rolle und eine Fraktion als Ansprechpartnerin."
             },
             "59": {
-              "task": "Du bringst als Sprecher der SPD den Entwurf ein. Stelle mithilfe von S. 32 in höchstens zwei Minuten vor, welche Änderung die SPD vorschlägt, welches Problem sie damit lösen will und wen sie betrifft. Sammle danach die wichtigsten Einwände.",
+              "task": "Nimm deine Stichpunkte aus der vorigen Phase zur Hand. Du bringst als Sprecher der SPD den Entwurf ein. Stelle mithilfe von S. 32 in höchstens zwei Minuten vor, welche Änderung die SPD vorschlägt, welches Problem sie damit lösen will und wen sie betrifft. Sammle danach die wichtigsten Einwände.",
               "product": "Ein Kurzstatement zur Gesetzesinitiative und ein Einwand für die Weiterarbeit."
             },
             "60": {
-              "task": "Du gehörst zur SPD, die den Entwurf einbringt. Stimme dich kurz mit eurem Sprecher Stefan Spruch ab. Ergänze zu einem Absatz auf S. 32, wen die Regelung betrifft und warum die SPD sie vorschlägt. Antworte auf eine Rückfrage, wenn du aufgerufen wirst.",
+              "task": "Nimm deinen vorbereiteten Ergänzungssatz zur Hand. Ergänze die Vorstellung nach Absprache mit Stefan Spruch oder beantworte eine Rückfrage, wenn du aufgerufen wirst. Notiere einen Einwand, den die SPD aufgreifen sollte.",
               "product": "Eine Ergänzung zur Vorstellung und ein Einwand, den die SPD aufgreifen sollte."
             },
             "61": {
-              "task": "Du gehörst zur SPD, die den Entwurf einbringt. Stimme dich kurz mit eurem Sprecher Stefan Spruch ab. Ergänze zu einem Absatz auf S. 32, wen die Regelung betrifft und warum die SPD sie vorschlägt. Antworte auf eine Rückfrage, wenn du aufgerufen wirst.",
+              "task": "Nimm deinen vorbereiteten Ergänzungssatz zur Hand. Ergänze die Vorstellung nach Absprache mit Stefan Spruch oder beantworte eine Rückfrage, wenn du aufgerufen wirst. Notiere einen Einwand, den die SPD aufgreifen sollte.",
               "product": "Eine Ergänzung zur Vorstellung und ein Einwand, den die SPD aufgreifen sollte."
             },
             "62": {
@@ -128,7 +228,25 @@ window.PLAN = {
               "task": "Höre die Vorstellung der SPD. Markiere auf S. 32 eine Regelung, die die Menschen oder Organisationen betrifft, die du vertrittst. Notiere eine erwartete Folge und wähle eine Fraktion, der du sie später erläutern willst.",
               "product": "Eine Folge des Entwurfs aus deiner Rolle und eine Fraktion als Ansprechpartnerin."
             }
-          }
+          },
+          "steps": [
+            [
+              3,
+              "Vorbereitete Notizen bereitlegen"
+            ],
+            [
+              4,
+              "SPD stellt den Entwurf vor und ergänzt"
+            ],
+            [
+              5,
+              "Absatz lesen und Reaktion oder Frage vorbereiten"
+            ],
+            [
+              8,
+              "Reaktionen hören und einen Einwand festhalten"
+            ]
+          ]
         },
         {
           "title": "Entwurf und Strategie · Teil 1",
@@ -139,6 +257,20 @@ window.PLAN = {
             3,
             4,
             6
+          ],
+          "steps": [
+            [
+              3,
+              "Passenden Paragrafen auswählen"
+            ],
+            [
+              9,
+              "S. 31 und 32 vergleichen"
+            ],
+            [
+              8,
+              "Forderung und Begründung im Spielprotokoll sichern"
+            ]
           ]
         }
       ]
@@ -149,10 +281,24 @@ window.PLAN = {
         {
           "title": "Ein Argument für die Fachrunde vorbereiten",
           "min": 10,
-          "task": "Lies in deinem Spielprotokoll deine Forderung aus der letzten Stunde. Prüfe an einem Absatz oder einer Tabellenzeile deiner Zusatzseite, wie du sie begründen kannst. Wenn das Material einen Einwand nahelegt, notiere ihn. Wähle eine Rolle, die du im anschließenden Gespräch gezielt ansprechen willst.",
+          "task": "Lies in deinem Spielprotokoll deine Forderung aus der letzten Stunde. Prüfe an einem Absatz oder einer Tabellenzeile deiner Zusatzseite, wie du sie begründen kannst. Wenn das Material einen Einwand nahelegt, notiere ihn. Wähle eine Rolle, die du im anschließenden Gespräch gezielt ansprechen willst. Formuliere den Satz, mit dem du deine Forderung im Gespräch eröffnen willst.",
           "product": "Ergänze im Spielprotokoll deinen Beleg mit Seitenzahl und eine Rolle, die du ansprechen willst.",
           "materials": [],
-          "roleMaterial": true
+          "roleMaterial": true,
+          "steps": [
+            [
+              2,
+              "Forderung aus Stunde 1 nachlesen"
+            ],
+            [
+              5,
+              "Eine passende Textstelle oder Tabellenzeile prüfen"
+            ],
+            [
+              3,
+              "Argument mit Beleg und Gesprächsziel festhalten"
+            ]
+          ]
         },
         {
           "title": "G-BA-Spielrunde und Parallelgespräche",
@@ -258,14 +404,38 @@ window.PLAN = {
               "product": "Notiere im Spielprotokoll je eine Reaktion aus Fachrunde und Parallelgespräch."
             }
           },
-          "rotation": true
+          "rotation": true,
+          "steps": [
+            [
+              15,
+              "An deiner Startstation arbeiten"
+            ],
+            [
+              15,
+              "Station wechseln und die zweite Reaktion sichern"
+            ]
+          ]
         },
         {
           "title": "Informelle Absprachen nach der Fachrunde",
           "min": 15,
           "task": "Greife eine offene Frage oder einen Einwand aus der Fachrunde auf. Sprich die Rolle an, die ihn vorgebracht hat oder eine Lösung mittragen könnte. Kläre, welche konkrete Bedingung für ihre Unterstützung erfüllt sein müsste.",
           "product": "Ergänze im Spielprotokoll: angesprochene Rolle, mögliches Zugeständnis und offener Punkt.",
-          "materials": []
+          "materials": [],
+          "steps": [
+            [
+              3,
+              "Eine offene Frage und eine Person auswählen"
+            ],
+            [
+              9,
+              "Ein informelles Gespräch führen"
+            ],
+            [
+              3,
+              "Eine Bedingung, Zusage oder Absage sichern"
+            ]
+          ]
         },
         {
           "title": "Stellungnahme und Ausschussfragen vorbereiten",
@@ -278,102 +448,120 @@ window.PLAN = {
           "roleMaterial": true,
           "roleWork": {
             "42": {
-              "task": "Lies deine Gesprächsnotizen, deinen Beleg und den betroffenen Absatz auf S. 32. Schreibe ein Statement von höchstens zwei Minuten: Wer spricht, was soll sich ändern und welche Folge erwartest du? Stütze eine Aussage auf das Material.",
+              "task": "Lies deine Gesprächsnotizen, deinen Beleg und den betroffenen Absatz auf S. 32. Schreibe ein Statement von höchstens zwei Minuten: Wer spricht, was soll sich ändern und welche Folge erwartest du? Stütze eine Aussage auf das Material. Probiere das Statement einmal laut mit einer anderen Person und kürze bei Bedarf.",
               "product": "Schreib dein Zweiminutenstatement ins Spielprotokoll. Bring das Protokoll zur Anhörung mit."
             },
             "43": {
-              "task": "Lies deine Gesprächsnotizen, deinen Beleg und den betroffenen Absatz auf S. 32. Schreibe ein Statement von höchstens zwei Minuten: Wer spricht, was soll sich ändern und welche Folge erwartest du? Stütze eine Aussage auf das Material.",
+              "task": "Lies deine Gesprächsnotizen, deinen Beleg und den betroffenen Absatz auf S. 32. Schreibe ein Statement von höchstens zwei Minuten: Wer spricht, was soll sich ändern und welche Folge erwartest du? Stütze eine Aussage auf das Material. Probiere das Statement einmal laut mit einer anderen Person und kürze bei Bedarf.",
               "product": "Schreib dein Zweiminutenstatement ins Spielprotokoll. Bring das Protokoll zur Anhörung mit."
             },
             "44": {
-              "task": "Lies deine Gesprächsnotizen, deinen Beleg und den betroffenen Absatz auf S. 32. Schreibe ein Statement von höchstens zwei Minuten: Wer spricht, was soll sich ändern und welche Folge erwartest du? Stütze eine Aussage auf das Material.",
+              "task": "Lies deine Gesprächsnotizen, deinen Beleg und den betroffenen Absatz auf S. 32. Schreibe ein Statement von höchstens zwei Minuten: Wer spricht, was soll sich ändern und welche Folge erwartest du? Stütze eine Aussage auf das Material. Probiere das Statement einmal laut mit einer anderen Person und kürze bei Bedarf.",
               "product": "Schreib dein Zweiminutenstatement ins Spielprotokoll. Bring das Protokoll zur Anhörung mit."
             },
             "45": {
-              "task": "Lies deine Gesprächsnotizen, deinen Beleg und den betroffenen Absatz auf S. 32. Schreibe ein Statement von höchstens zwei Minuten: Wer spricht, was soll sich ändern und welche Folge erwartest du? Stütze eine Aussage auf das Material.",
+              "task": "Lies deine Gesprächsnotizen, deinen Beleg und den betroffenen Absatz auf S. 32. Schreibe ein Statement von höchstens zwei Minuten: Wer spricht, was soll sich ändern und welche Folge erwartest du? Stütze eine Aussage auf das Material. Probiere das Statement einmal laut mit einer anderen Person und kürze bei Bedarf.",
               "product": "Schreib dein Zweiminutenstatement ins Spielprotokoll. Bring das Protokoll zur Anhörung mit."
             },
             "46": {
-              "task": "Lies deine Gesprächsnotizen, deinen Beleg und den betroffenen Absatz auf S. 32. Schreibe ein Statement von höchstens zwei Minuten: Wer spricht, was soll sich ändern und welche Folge erwartest du? Stütze eine Aussage auf das Material.",
+              "task": "Lies deine Gesprächsnotizen, deinen Beleg und den betroffenen Absatz auf S. 32. Schreibe ein Statement von höchstens zwei Minuten: Wer spricht, was soll sich ändern und welche Folge erwartest du? Stütze eine Aussage auf das Material. Probiere das Statement einmal laut mit einer anderen Person und kürze bei Bedarf.",
               "product": "Schreib dein Zweiminutenstatement ins Spielprotokoll. Bring das Protokoll zur Anhörung mit."
             },
             "47": {
-              "task": "Lies deine Gesprächsnotizen, deinen Beleg und den betroffenen Absatz auf S. 32. Schreibe ein Statement von höchstens zwei Minuten: Wer spricht, was soll sich ändern und welche Folge erwartest du? Stütze eine Aussage auf das Material.",
+              "task": "Lies deine Gesprächsnotizen, deinen Beleg und den betroffenen Absatz auf S. 32. Schreibe ein Statement von höchstens zwei Minuten: Wer spricht, was soll sich ändern und welche Folge erwartest du? Stütze eine Aussage auf das Material. Probiere das Statement einmal laut mit einer anderen Person und kürze bei Bedarf.",
               "product": "Schreib dein Zweiminutenstatement ins Spielprotokoll. Bring das Protokoll zur Anhörung mit."
             },
             "48": {
-              "task": "Lies den Absatz auf S. 32, den du für deine Fraktion vertrittst, und deine Gesprächsnotizen. Schreibe zwei Fragen an geladene Rollen. Frage jeweils nach einer Folge, einem Beleg oder einem konkreten Alternativvorschlag.",
+              "task": "Lies den Absatz auf S. 32, den du für deine Fraktion vertrittst, und deine Gesprächsnotizen. Schreibe zwei Fragen an geladene Rollen. Frage jeweils nach einer Folge, einem Beleg oder einem konkreten Alternativvorschlag. Tausche die Fragen mit einer anderen Person. Prüfe, ob jede Frage auf eine konkrete Regelung und eine geladene Rolle zielt.",
               "product": "Schreib deine zwei Ausschussfragen mit Adressat ins Spielprotokoll. Bring das Protokoll zur Anhörung mit."
             },
             "49": {
-              "task": "Lies den Absatz auf S. 32, den du für deine Fraktion vertrittst, und deine Gesprächsnotizen. Schreibe zwei Fragen an geladene Rollen. Frage jeweils nach einer Folge, einem Beleg oder einem konkreten Alternativvorschlag.",
+              "task": "Lies den Absatz auf S. 32, den du für deine Fraktion vertrittst, und deine Gesprächsnotizen. Schreibe zwei Fragen an geladene Rollen. Frage jeweils nach einer Folge, einem Beleg oder einem konkreten Alternativvorschlag. Tausche die Fragen mit einer anderen Person. Prüfe, ob jede Frage auf eine konkrete Regelung und eine geladene Rolle zielt.",
               "product": "Schreib deine zwei Ausschussfragen mit Adressat ins Spielprotokoll. Bring das Protokoll zur Anhörung mit."
             },
             "50": {
-              "task": "Lies den Absatz auf S. 32, den du für deine Fraktion vertrittst, und deine Gesprächsnotizen. Schreibe zwei Fragen an geladene Rollen. Frage jeweils nach einer Folge, einem Beleg oder einem konkreten Alternativvorschlag.",
+              "task": "Lies den Absatz auf S. 32, den du für deine Fraktion vertrittst, und deine Gesprächsnotizen. Schreibe zwei Fragen an geladene Rollen. Frage jeweils nach einer Folge, einem Beleg oder einem konkreten Alternativvorschlag. Tausche die Fragen mit einer anderen Person. Prüfe, ob jede Frage auf eine konkrete Regelung und eine geladene Rolle zielt.",
               "product": "Schreib deine zwei Ausschussfragen mit Adressat ins Spielprotokoll. Bring das Protokoll zur Anhörung mit."
             },
             "51": {
-              "task": "Lies den Absatz auf S. 32, den du für deine Fraktion vertrittst, und deine Gesprächsnotizen. Schreibe zwei Fragen an geladene Rollen. Frage jeweils nach einer Folge, einem Beleg oder einem konkreten Alternativvorschlag.",
+              "task": "Lies den Absatz auf S. 32, den du für deine Fraktion vertrittst, und deine Gesprächsnotizen. Schreibe zwei Fragen an geladene Rollen. Frage jeweils nach einer Folge, einem Beleg oder einem konkreten Alternativvorschlag. Tausche die Fragen mit einer anderen Person. Prüfe, ob jede Frage auf eine konkrete Regelung und eine geladene Rolle zielt.",
               "product": "Schreib deine zwei Ausschussfragen mit Adressat ins Spielprotokoll. Bring das Protokoll zur Anhörung mit."
             },
             "52": {
-              "task": "Lies den Absatz auf S. 32, den du für deine Fraktion vertrittst, und deine Gesprächsnotizen. Schreibe zwei Fragen an geladene Rollen. Frage jeweils nach einer Folge, einem Beleg oder einem konkreten Alternativvorschlag.",
+              "task": "Lies den Absatz auf S. 32, den du für deine Fraktion vertrittst, und deine Gesprächsnotizen. Schreibe zwei Fragen an geladene Rollen. Frage jeweils nach einer Folge, einem Beleg oder einem konkreten Alternativvorschlag. Tausche die Fragen mit einer anderen Person. Prüfe, ob jede Frage auf eine konkrete Regelung und eine geladene Rolle zielt.",
               "product": "Schreib deine zwei Ausschussfragen mit Adressat ins Spielprotokoll. Bring das Protokoll zur Anhörung mit."
             },
             "53": {
-              "task": "Lies den Absatz auf S. 32, den du für deine Fraktion vertrittst, und deine Gesprächsnotizen. Schreibe zwei Fragen an geladene Rollen. Frage jeweils nach einer Folge, einem Beleg oder einem konkreten Alternativvorschlag.",
+              "task": "Lies den Absatz auf S. 32, den du für deine Fraktion vertrittst, und deine Gesprächsnotizen. Schreibe zwei Fragen an geladene Rollen. Frage jeweils nach einer Folge, einem Beleg oder einem konkreten Alternativvorschlag. Tausche die Fragen mit einer anderen Person. Prüfe, ob jede Frage auf eine konkrete Regelung und eine geladene Rolle zielt.",
               "product": "Schreib deine zwei Ausschussfragen mit Adressat ins Spielprotokoll. Bring das Protokoll zur Anhörung mit."
             },
             "54": {
-              "task": "Lies den Absatz auf S. 32, den du für deine Fraktion vertrittst, und deine Gesprächsnotizen. Schreibe zwei Fragen an geladene Rollen. Frage jeweils nach einer Folge, einem Beleg oder einem konkreten Alternativvorschlag.",
+              "task": "Lies den Absatz auf S. 32, den du für deine Fraktion vertrittst, und deine Gesprächsnotizen. Schreibe zwei Fragen an geladene Rollen. Frage jeweils nach einer Folge, einem Beleg oder einem konkreten Alternativvorschlag. Tausche die Fragen mit einer anderen Person. Prüfe, ob jede Frage auf eine konkrete Regelung und eine geladene Rolle zielt.",
               "product": "Schreib deine zwei Ausschussfragen mit Adressat ins Spielprotokoll. Bring das Protokoll zur Anhörung mit."
             },
             "55": {
-              "task": "Lies deine Gesprächsnotizen, deinen Beleg und den betroffenen Absatz auf S. 32. Schreibe ein Statement von höchstens zwei Minuten: Wer spricht, was soll sich ändern und welche Folge erwartest du? Stütze eine Aussage auf das Material.",
+              "task": "Lies deine Gesprächsnotizen, deinen Beleg und den betroffenen Absatz auf S. 32. Schreibe ein Statement von höchstens zwei Minuten: Wer spricht, was soll sich ändern und welche Folge erwartest du? Stütze eine Aussage auf das Material. Probiere das Statement einmal laut mit einer anderen Person und kürze bei Bedarf.",
               "product": "Schreib dein Zweiminutenstatement ins Spielprotokoll. Bring das Protokoll zur Anhörung mit."
             },
             "56": {
-              "task": "Lies deine Gesprächsnotizen, deinen Beleg und den betroffenen Absatz auf S. 32. Schreibe ein Statement von höchstens zwei Minuten: Wer spricht, was soll sich ändern und welche Folge erwartest du? Stütze eine Aussage auf das Material.",
+              "task": "Lies deine Gesprächsnotizen, deinen Beleg und den betroffenen Absatz auf S. 32. Schreibe ein Statement von höchstens zwei Minuten: Wer spricht, was soll sich ändern und welche Folge erwartest du? Stütze eine Aussage auf das Material. Probiere das Statement einmal laut mit einer anderen Person und kürze bei Bedarf.",
               "product": "Schreib dein Zweiminutenstatement ins Spielprotokoll. Bring das Protokoll zur Anhörung mit."
             },
             "57": {
-              "task": "Lies deine Gesprächsnotizen, deinen Beleg und den betroffenen Absatz auf S. 32. Schreibe ein Statement von höchstens zwei Minuten: Wer spricht, was soll sich ändern und welche Folge erwartest du? Stütze eine Aussage auf das Material.",
+              "task": "Lies deine Gesprächsnotizen, deinen Beleg und den betroffenen Absatz auf S. 32. Schreibe ein Statement von höchstens zwei Minuten: Wer spricht, was soll sich ändern und welche Folge erwartest du? Stütze eine Aussage auf das Material. Probiere das Statement einmal laut mit einer anderen Person und kürze bei Bedarf.",
               "product": "Schreib dein Zweiminutenstatement ins Spielprotokoll. Bring das Protokoll zur Anhörung mit."
             },
             "59": {
-              "task": "Lies den Absatz auf S. 32, den du für deine Fraktion vertrittst, und deine Gesprächsnotizen. Schreibe zwei Fragen an geladene Rollen. Frage jeweils nach einer Folge, einem Beleg oder einem konkreten Alternativvorschlag.",
+              "task": "Lies den Absatz auf S. 32, den du für deine Fraktion vertrittst, und deine Gesprächsnotizen. Schreibe zwei Fragen an geladene Rollen. Frage jeweils nach einer Folge, einem Beleg oder einem konkreten Alternativvorschlag. Tausche die Fragen mit einer anderen Person. Prüfe, ob jede Frage auf eine konkrete Regelung und eine geladene Rolle zielt.",
               "product": "Schreib deine zwei Ausschussfragen mit Adressat ins Spielprotokoll. Bring das Protokoll zur Anhörung mit."
             },
             "60": {
-              "task": "Lies den Absatz auf S. 32, den du für deine Fraktion vertrittst, und deine Gesprächsnotizen. Schreibe zwei Fragen an geladene Rollen. Frage jeweils nach einer Folge, einem Beleg oder einem konkreten Alternativvorschlag.",
+              "task": "Lies den Absatz auf S. 32, den du für deine Fraktion vertrittst, und deine Gesprächsnotizen. Schreibe zwei Fragen an geladene Rollen. Frage jeweils nach einer Folge, einem Beleg oder einem konkreten Alternativvorschlag. Tausche die Fragen mit einer anderen Person. Prüfe, ob jede Frage auf eine konkrete Regelung und eine geladene Rolle zielt.",
               "product": "Schreib deine zwei Ausschussfragen mit Adressat ins Spielprotokoll. Bring das Protokoll zur Anhörung mit."
             },
             "61": {
-              "task": "Lies den Absatz auf S. 32, den du für deine Fraktion vertrittst, und deine Gesprächsnotizen. Schreibe zwei Fragen an geladene Rollen. Frage jeweils nach einer Folge, einem Beleg oder einem konkreten Alternativvorschlag.",
+              "task": "Lies den Absatz auf S. 32, den du für deine Fraktion vertrittst, und deine Gesprächsnotizen. Schreibe zwei Fragen an geladene Rollen. Frage jeweils nach einer Folge, einem Beleg oder einem konkreten Alternativvorschlag. Tausche die Fragen mit einer anderen Person. Prüfe, ob jede Frage auf eine konkrete Regelung und eine geladene Rolle zielt.",
               "product": "Schreib deine zwei Ausschussfragen mit Adressat ins Spielprotokoll. Bring das Protokoll zur Anhörung mit."
             },
             "62": {
-              "task": "Lies deine Gesprächsnotizen, deinen Beleg und den betroffenen Absatz auf S. 32. Schreibe ein Statement von höchstens zwei Minuten: Wer spricht, was soll sich ändern und welche Folge erwartest du? Stütze eine Aussage auf das Material.",
+              "task": "Lies deine Gesprächsnotizen, deinen Beleg und den betroffenen Absatz auf S. 32. Schreibe ein Statement von höchstens zwei Minuten: Wer spricht, was soll sich ändern und welche Folge erwartest du? Stütze eine Aussage auf das Material. Probiere das Statement einmal laut mit einer anderen Person und kürze bei Bedarf.",
               "product": "Schreib dein Zweiminutenstatement ins Spielprotokoll. Bring das Protokoll zur Anhörung mit."
             },
             "63": {
-              "task": "Lies deine Gesprächsnotizen, deinen Beleg und den betroffenen Absatz auf S. 32. Schreibe ein Statement von höchstens zwei Minuten: Wer spricht, was soll sich ändern und welche Folge erwartest du? Stütze eine Aussage auf das Material.",
+              "task": "Lies deine Gesprächsnotizen, deinen Beleg und den betroffenen Absatz auf S. 32. Schreibe ein Statement von höchstens zwei Minuten: Wer spricht, was soll sich ändern und welche Folge erwartest du? Stütze eine Aussage auf das Material. Probiere das Statement einmal laut mit einer anderen Person und kürze bei Bedarf.",
               "product": "Schreib dein Zweiminutenstatement ins Spielprotokoll. Bring das Protokoll zur Anhörung mit."
             },
             "64": {
-              "task": "Lies deine Gesprächsnotizen, deinen Beleg und den betroffenen Absatz auf S. 32. Schreibe ein Statement von höchstens zwei Minuten: Wer spricht, was soll sich ändern und welche Folge erwartest du? Stütze eine Aussage auf das Material.",
+              "task": "Lies deine Gesprächsnotizen, deinen Beleg und den betroffenen Absatz auf S. 32. Schreibe ein Statement von höchstens zwei Minuten: Wer spricht, was soll sich ändern und welche Folge erwartest du? Stütze eine Aussage auf das Material. Probiere das Statement einmal laut mit einer anderen Person und kürze bei Bedarf.",
               "product": "Schreib dein Zweiminutenstatement ins Spielprotokoll. Bring das Protokoll zur Anhörung mit."
             },
             "65": {
-              "task": "Lies deine Gesprächsnotizen, deinen Beleg und den betroffenen Absatz auf S. 32. Schreibe ein Statement von höchstens zwei Minuten: Wer spricht, was soll sich ändern und welche Folge erwartest du? Stütze eine Aussage auf das Material.",
+              "task": "Lies deine Gesprächsnotizen, deinen Beleg und den betroffenen Absatz auf S. 32. Schreibe ein Statement von höchstens zwei Minuten: Wer spricht, was soll sich ändern und welche Folge erwartest du? Stütze eine Aussage auf das Material. Probiere das Statement einmal laut mit einer anderen Person und kürze bei Bedarf.",
               "product": "Schreib dein Zweiminutenstatement ins Spielprotokoll. Bring das Protokoll zur Anhörung mit."
             },
             "66": {
-              "task": "Lies deine Gesprächsnotizen, deinen Beleg und den betroffenen Absatz auf S. 32. Schreibe ein Statement von höchstens zwei Minuten: Wer spricht, was soll sich ändern und welche Folge erwartest du? Stütze eine Aussage auf das Material.",
+              "task": "Lies deine Gesprächsnotizen, deinen Beleg und den betroffenen Absatz auf S. 32. Schreibe ein Statement von höchstens zwei Minuten: Wer spricht, was soll sich ändern und welche Folge erwartest du? Stütze eine Aussage auf das Material. Probiere das Statement einmal laut mit einer anderen Person und kürze bei Bedarf.",
               "product": "Schreib dein Zweiminutenstatement ins Spielprotokoll. Bring das Protokoll zur Anhörung mit."
             }
-          }
+          },
+          "steps": [
+            [
+              5,
+              "Anhörungsablauf und Adressaten klären"
+            ],
+            [
+              12,
+              "Mit Entwurf und eigenen Belegen den Beitrag schreiben"
+            ],
+            [
+              12,
+              "Statement zu zweit laut proben oder zwei Fragen gegenseitig prüfen"
+            ],
+            [
+              6,
+              "Überarbeiten und für die nächste Stunde sichern"
+            ]
+          ]
         }
       ]
     },
@@ -485,14 +673,38 @@ window.PLAN = {
               "task": "Trage dein Zweiminutenstatement vor, wenn dich der Vorsitz aufruft. Antworte auf Rückfragen mit Bezug zu deinem Material. Notiere, welche Fraktion sich für deine Forderung interessiert oder einen Einwand hat.",
               "product": "Notiere im Spielprotokoll eine konkrete Aussage oder Rückfrage aus der Anhörung, die du in der Verhandlung aufgreifen kannst."
             }
-          }
+          },
+          "steps": [
+            [
+              5,
+              "Spielprotokoll öffnen, Beitrag oder Fragen kurz prüfen"
+            ],
+            [
+              16,
+              "Acht Stellungnahmen à zwei Minuten"
+            ],
+            [
+              19,
+              "Ausschussfragen und Antworten"
+            ],
+            [
+              5,
+              "Einen Ansatzpunkt für die Verhandlung notieren"
+            ]
+          ]
         },
         {
           "title": "Große Pause · zweites informelles Gespräch",
           "min": 15,
           "task": "Wenn du die Pause für ein informelles Gespräch nutzt, kläre bei einer Rolle nach, ob ihr öffentlicher Beitrag aus der Anhörung Spielraum für einen Kompromiss lässt. Notiere jede neue Zusage im Spielprotokoll.",
           "product": "Bei einem Gespräch eine kurze Notiz zur Zusage oder Absage.",
-          "materials": []
+          "materials": [],
+          "steps": [
+            [
+              15,
+              "Pause, bei Bedarf ein kurzes informelles Gespräch"
+            ]
+          ]
         },
         {
           "title": "Offene Verhandlungen · Teil 1",
@@ -501,6 +713,20 @@ window.PLAN = {
           "product": "Halte den Vorschlag oder Streitpunkt im Spielprotokoll fest. Gib der Lehrkraft eine Abschrift und bring dein Protokoll zur Schlussverhandlung mit.",
           "materials": [
             4
+          ],
+          "steps": [
+            [
+              5,
+              "Anhörungsnotiz und passende Stelle im Entwurf prüfen"
+            ],
+            [
+              15,
+              "Mit möglichen Verbündeten verhandeln"
+            ],
+            [
+              10,
+              "Wortlaut oder Streitpunkt sichern und Abschrift abgeben"
+            ]
           ]
         }
       ]
@@ -515,6 +741,20 @@ window.PLAN = {
           "product": "Ein prüfbarer Wortlaut und genau eine offene Entscheidung für die Schlussverhandlung.",
           "materials": [
             4
+          ],
+          "steps": [
+            [
+              3,
+              "Spielprotokoll und Vorschläge bereitlegen"
+            ],
+            [
+              7,
+              "Relevanten Vorschlag mit S. 32 vergleichen"
+            ],
+            [
+              5,
+              "Einen konkreten offenen Punkt für die Verhandlung festhalten"
+            ]
           ]
         },
         {
@@ -622,7 +862,17 @@ window.PLAN = {
               "task": "Sprich die Fraktion an, die deinen Vorschlag am ehesten einbringen könnte. Gib ihr deinen Wortlaut und deine Begründung. Frage nach, ob sie den Vorschlag übernimmt, verändert oder ablehnt.",
               "product": "Eine Rückmeldung dazu, was aus deiner Forderung wird."
             }
-          }
+          },
+          "steps": [
+            [
+              5,
+              "Den offenen Punkt verhandeln"
+            ],
+            [
+              5,
+              "Wortlaut an den Vorsitz weitergeben und Schlussfassung sichern"
+            ]
+          ]
         },
         {
           "title": "Abschluss im Ausschuss und Abstimmung im Plenum",
@@ -729,7 +979,25 @@ window.PLAN = {
               "task": "Höre die letzte Fassung an. Prüfe anhand von S. 32 und deiner Gesprächsnotiz, welche Forderung deiner Rolle übernommen, verändert oder verworfen wurde. Halte das Abstimmungsergebnis fest.",
               "product": "Notiere das Abstimmungsergebnis im Spielprotokoll. Eine konkrete Spur deiner Einflussnahme oder eine begründete Aussage dazu, warum die Forderung nicht durchkam."
             }
-          }
+          },
+          "steps": [
+            [
+              5,
+              "Schlussfassung vorstellen"
+            ],
+            [
+              5,
+              "Mit dem Ausgangsentwurf vergleichen und Entscheidung vorbereiten"
+            ],
+            [
+              5,
+              "Kurze Begründungen und Abstimmung"
+            ],
+            [
+              5,
+              "Ergebnis auswerten und festhalten"
+            ]
+          ]
         },
         {
           "title": "Rollenablage und Einzelreflexion",
@@ -739,7 +1007,21 @@ window.PLAN = {
           "materials": [
             5
           ],
-          "showRole": false
+          "showRole": false,
+          "steps": [
+            [
+              2,
+              "Rolle ablegen"
+            ],
+            [
+              10,
+              "Auswertungsbogen allein bearbeiten"
+            ],
+            [
+              3,
+              "Ein Beispiel aus dem Spielprotokoll auswählen"
+            ]
+          ]
         },
         {
           "title": "Gemeinsame Auswertung",
@@ -750,7 +1032,21 @@ window.PLAN = {
             5,
             23
           ],
-          "showRole": false
+          "showRole": false,
+          "steps": [
+            [
+              5,
+              "Beispiel und eigenes Urteil vorbereiten"
+            ],
+            [
+              15,
+              "Beispiele und Urteile im Kurs vergleichen"
+            ],
+            [
+              10,
+              "Vergleich mit dem heutigen Verfahren und gemeinsamer Schluss"
+            ]
+          ]
         }
       ]
     }

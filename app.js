@@ -74,13 +74,21 @@ function roleOrientation(ph, role) {
         group.title + " · " + group.ids.map(id => P.roles.find(item => item.id === id).title).join(", "))))));
 }
 
+const timePlan = steps => steps?.length
+  ? h("ul", {}, steps.map(([minutes, task]) => h("li", {}, h("strong", {}, minutes + " Min. · "), task)))
+  : null;
+
 const taskView = (ph, role) => {
   const work = ph.p.roleWork?.[role.id] ?? ph.p;
   const page = ph.p.roleMaterial && P.roleMaterialPages[role.id];
-  const materials = matList(page ? [...ph.p.materials, page - 61] : ph.p.materials);
+  const indices = new Set([...ph.p.materials, ...(work.materials ?? [])]);
+  if (page) indices.add(page - 61);
+  const materials = matList([...indices]);
+  const preparation = timePlan(work.steps ?? ph.p.steps);
   return h("div", {},
   h("div", {class:"phase-heading"}, h("p", {class:"phase-label"}, `${ph.d.title} · ${ph.p.min} Min.`), h("h2", {tabindex:"-1", id:"phase-h"}, ph.p.title)),
   work.task ? h("section", {class:"assignment"}, h("h3", {}, "Arbeitsauftrag"), h("p", {}, work.task), h("strong", {}, "Dein Ergebnis"), h("p", {}, work.product)) : null,
+  preparation ? h("section", {}, h("h3", {}, "Deine Zeiteinteilung"), preparation) : null,
   roleOrientation(ph, role),
   h("section", {}, h("h3", {}, "Materialien dieser Phase"),
     ph.p.showRole === false ? null : h("p", {}, h("a", {href: role.source.url, target: "_blank", rel: "noopener"}, "Deine " + role.source.title)),
