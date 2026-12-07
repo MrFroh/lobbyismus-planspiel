@@ -156,11 +156,13 @@ function student(room, roleId) {
   poll();
 }
 
-/* ---------- Teacher ---------- */
+/* ---------- Manual student access ---------- */
 function manualPage(roleId) {
   const role = courseRoles.find(item => item.id === roleId);
   if (!role) {
-    mount(h("main", {}, h("h1", {}, P.title), h("h2", {}, "Rolle wählen"),
+    mount(h("main", {}, h("h1", {}, P.title),
+      h("p", {}, h("a", {href: "https://pgw-planspiel-buergerversicherung.arne-frohwitter.chatgpt.site/"}, "Lehrkraftansicht öffnen")),
+      h("h2", {}, "Rolle wählen"),
       h("p", {}, "Wähle die Rolle, die dir zugeteilt wurde. Für einen Live-Raum brauchst du den Link deiner Lehrkraft."),
       h("ul", {}, courseRoles.map(item => {
         const url = new URL(location.href);
