@@ -43,7 +43,7 @@ const api = async (path, opt = {}) => {
 const validState = s => s && Number.isInteger(s.phase) && s.phase >= 0 && s.phase <= 15 && Number.isInteger(s.revision);
 const remainingOf = (s, now = Date.now()) => s.deadline != null ? s.deadline - now : s.remaining;
 const roomUrl = (room, role) => {
-  const u = new URL(location.href.split("#")[0]);
+  const u = new URL("./", location.href);
   u.search = ""; u.hash = "";
   u.searchParams.set("raum", room);
   if (role) u.searchParams.set("rolle", role);
@@ -161,7 +161,7 @@ function manualPage(roleId) {
   const role = courseRoles.find(item => item.id === roleId);
   if (!role) {
     mount(h("main", {}, h("h1", {}, P.title),
-      h("p", {}, h("a", {href: "https://pgw-planspiel-buergerversicherung.arne-frohwitter.chatgpt.site/"}, "Lehrkraftansicht öffnen")),
+      h("p", {}, h("a", {href: "./lehrkraft.html"}, "Lehrkraftansicht öffnen")),
       h("h2", {}, "Rolle wählen"),
       h("p", {}, "Wähle die Rolle, die dir zugeteilt wurde. Für einen Live-Raum brauchst du den Link deiner Lehrkraft."),
       h("ul", {}, courseRoles.map(item => {
@@ -184,9 +184,208 @@ function manualPage(roleId) {
       h("p", {}, "Wähle die Phase, die deine Lehrkraft ansagt."), phaseSelector), view));
 }
 
+
+function teacher() {
+  const pwPage = "https://pgw-planspiel-buergerversicherung.arne-frohwitter.chatgpt.site/lehrkraft-passwort";
+  const sessionKey = "pgw:teacher-room";
+  const roomPattern = /^[a-f0-9]{24}$/;
+  const keyPattern = /^[a-f0-9]{64}$/;
+  const readLink = url => {
+    const params = new URLSearchParams(new URL(url).hash.slice(1));
+    return {room:params.get("raum"), key:params.get("schluessel")};
+  };
+  const validRoom = data => data && roomPattern.test(data.room) && keyPattern.test(data.key);
+  const remember = data => { try { sessionStorage.setItem(sessionKey,JSON.stringify(data)); } catch {} };
+  const forget = () => { try { sessionStorage.removeItem(sessionKey); } catch {} };
+  const copy = async (value, button) => {
+    try {
+      await navigator.clipboard.writeText(value);
+      button.textContent = "Kopiert";
+    } catch { window.prompt("Link kopieren",value); }
+  };
+  const linkRow = (title, href) => h("li",{class:"link-row"},
+    h("a",{href,target:"_blank",rel:"noopener"},title),
+    h("button",{type:"button","aria-label":"Link kopieren für "+title,onclick:e=>copy(href,e.currentTarget)},"Kopieren"));
+  const homeLink = () => h("a",{href:"./"},"Zur Startseite");
+
+  function signIn(message) {
+    const password = h("input",{id:"password",type:"password",required:true,autocomplete:"current-password",spellcheck:"false"});
+    const submit = h("button",{type:"submit",class:"primary"},"Raum eröffnen");
+    const status = h("p",{role:"status"},message || "");
+    const form = h("form",{onsubmit:async e=>{
+      e.preventDefault();
+      submit.disabled = true;
+      status.textContent = "Raum wird eröffnet …";
+      try {
+        const response = await api("/api/rooms",{method:"POST",token:password.value.trim(),body:{}});
+        if (response.status === 401) { status.textContent = "Das Passwort stimmt nicht."; return; }
+        if (response.status === 429) { status.textContent = "Aktuell sind zu viele Räume geöffnet."; return; }
+        const data = {room:response.data?.room,key:response.data?.teacherKey};
+        if (!response.ok || !validRoom(data) || !validState(response.data?.state)) throw new Error();
+        password.value = "";
+        remember(data);
+        dashboard(data,response.data.state);
+      } catch { status.textContent = "Der Raumdienst ist gerade nicht erreichbar."; }
+      finally { submit.disabled = false; }
+    }},h("label",{for:"password"},"Lehrkraftpasswort"),password,submit,status);
+    mount(h("main",{},h("h1",{},"Planspiel Lobbyismus"),h("section",{},h("h2",{},"Lehrkraftzugang"),
+      h("p",{},"Eröffne einen Raum und verteile anschließend die persönlichen Rollenlinks."),form,
+      h("p",{},h("a",{href:pwPage,target:"_blank",rel:"noopener"},"Lehrkraftpasswort abrufen"))),
+      h("p",{},homeLink())));
+  }
+
+  function dashboard(data, initial) {
+    const {room,key} = data;
+    const endpoint = "/api/rooms/" + room;
+    const recovery = cleanUrl() + "#raum=" + room + "&schluessel=" + key;
+    const noteKey = "pgw:lesson-note:" + room;
+    let state = initial;
+    let teacherContent = null;
+    let busy = false, projected = false, closed = false;
+    const status = h("p",{role:"status"},"Lade Raum …");
+    const clock = h("p",{class:"clock","aria-live":"off"});
+    const board = h("div",{class:"teacher-grid"});
+    const note = h("textarea",{id:"lesson-note",rows:4,oninput:e=>{
+      try { localStorage.setItem(noteKey,e.target.value); } catch {}
+    }});
+    try { note.value = localStorage.getItem(noteKey) || ""; } catch {}
+    const studentLinks = h("section",{class:"roster"},
+      h("h2",{},"Rollenlinks für 17 Schüler*innen"),
+      h("p",{},"Verteile pro Person einen Link. Die Schüleransichten folgen deiner Phasenauswahl."),
+      h("div",{class:"roster-grid"},P.besetzung.map(group=>h("section",{},
+        h("h3",{},group.title),h("ul",{},group.ids.map(id=>{
+          const role = courseRoles.find(item=>item.id===id);
+          return linkRow(role.title,roomUrl(room,id));
+        }))))),
+      h("details",{},h("summary",{},"Weitere Originalrollen"),h("ul",{},
+        P.roles.filter(role=>!courseRoles.includes(role)).map(role=>linkRow(role.title,roomUrl(room,role.id))))));
+    const betweenLessons = h("details",{},h("summary",{},"Spielstand aufbewahren"),
+      h("p",{},"Speichere den privaten Lehrkraftlink, um denselben Raum auch nach dem Schließen des Tabs weiterzusteuern. Gib diesen Link nicht an den Kurs weiter."),
+      h("button",{type:"button",onclick:e=>copy(recovery,e.currentTarget)},"Privaten Lehrkraftlink kopieren"));
+    const leave = h("button",{type:"button",onclick:()=>{close(); signIn();}},"Lehrkraftansicht sperren");
+    mount(h("main",{},h("h1",{},"Planspiel Lobbyismus · Lehrkraft"),h("p",{},"Raum " + room),status,board));
+
+    function close() {
+      closed = true;
+      clearInterval(ticker);
+      clearInterval(checker);
+      forget();
+    }
+    function tick() {
+      if (!state) return;
+      clock.textContent = fmt(remainingOf(state) ?? phases[state.phase].p.min * 60000);
+    }
+    const ticker = setInterval(tick,500);
+    async function update(change) {
+      if (busy || closed || !state) return;
+      busy = true;
+      const body = {...change,revision:state.revision};
+      draw();
+      try {
+        const response = await api(endpoint,{method:"PATCH",token:key,body});
+        if (response.ok && validState(response.data)) {
+          state = response.data;
+          status.textContent = "Für den Kurs freigegeben.";
+        } else if (response.status === 409 && validState(response.data?.state)) {
+          state = response.data.state;
+          status.textContent = "Der Raum wurde inzwischen geändert. Prüfe den neuen Stand.";
+        } else if (response.status === 401 || response.status === 404) {
+          close();
+          signIn("Der Lehrkraftzugang für diesen Raum ist abgelaufen.");
+        } else {
+          status.textContent = "Die Änderung wurde vom Raumdienst nicht bestätigt.";
+        }
+      } catch { status.textContent = "Verbindung unterbrochen. Der Raumstand wird erneut geprüft."; }
+      finally { busy = false; if (!closed) draw(); }
+    }
+    function jump(phase) {
+      if (phases[phase]) update({phase,deadline:null,remaining:phases[phase].p.min * 60000});
+    }
+    function timer(action) {
+      const phase = state.phase;
+      const full = phases[phase].p.min * 60000;
+      const remaining = Math.max(0,remainingOf(state) ?? full);
+      if (action === "start" && remaining > 0) update({phase,deadline:Date.now()+remaining,remaining:null});
+      if (action === "pause") update({phase,deadline:null,remaining});
+      if (action === "reset") update({phase,deadline:null,remaining:full});
+    }
+    function draw() {
+      clear(board);
+      if (!state) return;
+      const phase = phases[state.phase];
+      const running = state.deadline !== null;
+      const title = phase.d.title + " · " + phase.p.title;
+      const controls = [
+        h("button",{type:"button",disabled:busy||state.phase===0,onclick:()=>jump(state.phase-1)},"Zurück"),
+        h("button",{type:"button",class:"primary",disabled:busy||state.phase===phases.length-1,onclick:()=>jump(state.phase+1)},"Weiter")
+      ];
+      const toggleTimer = h("button",{type:"button",disabled:busy,onclick:()=>timer(running?"pause":"start")},running?"Pause":"Start");
+      tick();
+      if (projected) {
+        board.append(h("section",{class:"projected"},h("h2",{},title),clock,phase.p.task?h("p",{},phase.p.task):null,
+          controls,toggleTimer,h("button",{type:"button",onclick:()=>{projected=false;draw();}},"Projektion beenden")));
+        return;
+      }
+      const guide = teacherContent?.phases?.[state.phase];
+      const privateMaterials = (guide?.materials ?? []).map(index=>teacherContent.materials[index]).filter(Boolean);
+      board.append(h("section",{class:"phase-control"},h("h2",{},"Aktuelle Phase"),h("p",{},title),
+        h("label",{for:"jump"},"Zu Phase springen"),h("select",{id:"jump",disabled:busy,onchange:e=>jump(Number(e.target.value))},
+          phases.map(({di,pi,p},index)=>h("option",{value:index,selected:index===state.phase},(di+1)+"."+(pi+1)+" "+p.title))),controls),
+        h("section",{},h("h2",{},"Timer"),clock,toggleTimer,
+          h("button",{type:"button",disabled:busy,onclick:()=>timer("reset")},"Zurücksetzen"),
+          h("button",{type:"button",onclick:()=>{projected=true;draw();}},"Projektion")),
+        h("section",{},h("h2",{},"Moderation und Materialien"),guide?.guide?h("p",{},guide.guide):null,
+          timePlan(phase.p.steps),
+          privateMaterials.map(m=>h("p",{},h("a",{href:m.url,target:"_blank",rel:"noopener"},m.title))),
+          matList([...new Set([...phase.p.materials,...Object.values(phase.p.roleWork ?? {}).flatMap(work=>work.materials ?? [])])])),
+        studentLinks,h("section",{},h("h2",{},"Notizen"),h("label",{for:"lesson-note"},"Nur auf diesem Gerät gespeichert"),note),
+        betweenLessons,leave);
+    }
+    let polling = false;
+    async function refresh() {
+      if (closed || busy || polling) return;
+      polling = true;
+      try {
+        const response = await api(endpoint,{token:key});
+        if (closed) return;
+        if (response.status === 401 || response.status === 404) {
+          close(); signIn("Der Raum wurde nicht gefunden oder ist abgelaufen."); return;
+        }
+        if (!response.ok || !validState(response.data)) throw new Error();
+        let changed = !state || response.data.revision > state.revision;
+        if (changed) state = response.data;
+        if (!teacherContent) {
+          const content = await api(endpoint+"/teacher",{token:key});
+          if (closed) return;
+          if (!content.ok || !Array.isArray(content.data?.phases)) throw new Error();
+          teacherContent = content.data;
+          changed = true;
+        }
+        if (status.textContent !== "Für den Kurs freigegeben.") status.textContent = "";
+        if (changed) draw();
+      } catch { if (!closed) status.textContent = "Der Raumdienst ist gerade nicht erreichbar."; }
+      finally { polling = false; }
+    }
+    const checker = setInterval(refresh,3500);
+    draw();
+    refresh();
+  }
+
+  let data;
+  if (location.hash) {
+    data = readLink(location.href);
+    history.replaceState(null,"",cleanUrl());
+  } else {
+    try {data = JSON.parse(sessionStorage.getItem(sessionKey));} catch {}
+  }
+  if (validRoom(data)) { remember(data); dashboard(data); }
+  else signIn();
+}
+
 const room = q.get("raum");
 const role = q.get("rolle");
-if (room && cfg && backendOk) student(room, role);
+if (location.pathname.endsWith("/lehrkraft.html")) teacher();
+else if (room && cfg && backendOk) student(room, role);
 else if (room) mount(h("main", {}, h("h1", {}, P.title), h("p", {}, "Für diese Seite ist kein Live-Dienst eingerichtet."),
   h("a", {href: cleanUrl() + (role ? "?rolle=" + encodeURIComponent(role) : "")}, "Zur manuellen Phasenwahl")));
 else manualPage(role);
