@@ -160,6 +160,7 @@ function teacher() {
   const pwPage = "https://pgw-planspiel-buergerversicherung.arne-frohwitter.chatgpt.site/lehrkraft-passwort";
   const sessionKey = "pgw:teacher-room";
   const roomPattern = /^[a-f0-9]{24}$/;
+  const requestedRoom = (q.get("raum") || "").trim().toLowerCase();
   const keyPattern = /^[a-f0-9]{64}$/;
   const readLink = url => {
     const params = new URLSearchParams(new URL(url).hash.slice(1));
@@ -181,26 +182,39 @@ function teacher() {
 
   function signIn(message) {
     const password = h("input",{id:"password",type:"password",required:true,autocomplete:"current-password",spellcheck:"false"});
-    const submit = h("button",{type:"submit",class:"primary"},"Raum eröffnen");
+    const submit = h("button",{type:"submit",class:"primary"},requestedRoom?"Bestehenden Raum öffnen":"Raum eröffnen");
+    const roomInput = h("input",{id:"existing-room",type:"text",autocapitalize:"none",autocomplete:"off",spellcheck:"false",
+      oninput:e=>{submit.textContent = e.target.value.trim() ? "Bestehenden Raum öffnen" : "Raum eröffnen";}});
+    roomInput.value = requestedRoom;
     const status = h("p",{role:"status"},message || "");
     const form = h("form",{onsubmit:async e=>{
       e.preventDefault();
+      const existing = roomInput.value.trim().toLowerCase();
+      if (existing && !roomPattern.test(existing)) {
+        status.textContent = "Prüfe die Raumnummer. Sie hat 24 Zeichen.";
+        roomInput.focus();
+        return;
+      }
       submit.disabled = true;
-      status.textContent = "Raum wird eröffnet …";
+      status.textContent = existing ? "Raum wird geöffnet …" : "Raum wird eröffnet …";
       try {
-        const response = await api("/api/rooms",{method:"POST",token:password.value.trim(),body:{}});
+        const path = existing ? "/api/rooms/"+existing+"/recovery" : "/api/rooms";
+        const response = await api(path,{method:"POST",token:password.value.trim(),body:existing?undefined:{}});
         if (response.status === 401) { status.textContent = "Das Passwort stimmt nicht."; return; }
+        if (response.status === 404 && existing) { status.textContent = "Der Raum wurde nicht gefunden oder ist abgelaufen."; return; }
         if (response.status === 429) { status.textContent = "Aktuell sind zu viele Räume geöffnet."; return; }
         const data = {room:response.data?.room,key:response.data?.teacherKey};
         if (!response.ok || !validRoom(data) || !validState(response.data?.state)) throw new Error();
         password.value = "";
+        if (requestedRoom) history.replaceState(null,"",cleanUrl());
         remember(data);
         dashboard(data,response.data.state);
       } catch { status.textContent = "Der Raumdienst ist gerade nicht erreichbar."; }
       finally { submit.disabled = false; }
-    }},h("label",{for:"password"},"Lehrkraftpasswort"),password,submit,status);
+    }},h("label",{for:"existing-room"},"Raumnummer (für bestehende Räume)"),roomInput,
+      h("label",{for:"password"},"Lehrkraftpasswort"),password,submit,status);
     mount(h("main",{},h("h1",{},"Planspiel Lobbyismus"),h("section",{},h("h2",{},"Lehrkraftzugang"),
-      h("p",{},"Eröffne einen Raum und verteile anschließend die persönlichen Rollenlinks."),form,
+      h("p",{},"Trage die Raumnummer ein, um ein laufendes Planspiel fortzusetzen. Für einen neuen Raum lass das Feld leer."),form,
       h("p",{},h("a",{href:pwPage,target:"_blank",rel:"noopener"},"Lehrkraftpasswort abrufen"))),
       h("p",{},homeLink())));
   }
@@ -231,7 +245,7 @@ function teacher() {
       h("details",{},h("summary",{},"Weitere Originalrollen"),h("ul",{},
         P.roles.filter(role=>!courseRoles.includes(role)).map(role=>linkRow(role.title,roomUrl(room,role.id))))));
     const betweenLessons = h("details",{},h("summary",{},"Spielstand aufbewahren"),
-      h("p",{},"Speichere den privaten Lehrkraftlink, um denselben Raum auch nach dem Schließen des Tabs weiterzusteuern. Gib diesen Link nicht an den Kurs weiter."),
+      h("p",{},"Öffne diesen Raum später erneut mit seiner Raumnummer und deinem Lehrkraftpasswort. Mit dem privaten Lehrkraftlink gelangst du direkt zur Steuerung."),
       h("button",{type:"button",onclick:e=>copy(recovery,e.currentTarget)},"Privaten Lehrkraftlink kopieren"));
     const leave = h("button",{type:"button",onclick:()=>{close(); signIn();}},"Lehrkraftansicht sperren");
     mount(h("main",{},h("h1",{},"Planspiel Lobbyismus · Lehrkraft"),h("p",{},"Raum " + room),status,board));
@@ -352,14 +366,17 @@ function teacher() {
   }
 
   let data;
-  if (location.hash) {
+  const hasPrivateLink = Boolean(location.hash);
+  if (hasPrivateLink) {
     data = readLink(location.href);
     history.replaceState(null,"",cleanUrl());
   } else {
     try {data = JSON.parse(sessionStorage.getItem(sessionKey));} catch {}
   }
-  if (validRoom(data)) { remember(data); dashboard(data); }
-  else signIn();
+  if (validRoom(data) && (hasPrivateLink || !requestedRoom || data.room === requestedRoom)) {
+    remember(data);
+    dashboard(data);
+  } else signIn();
 }
 
 const room = q.get("raum");
