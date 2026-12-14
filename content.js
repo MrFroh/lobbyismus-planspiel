@@ -6,7 +6,7 @@ window.PLAN = {
       "phases": [
         {
           "title": "Der Reformkonflikt",
-          "min": 30,
+          "min": 25,
           "task": "Lies auf S. 29–30, wie der Streit um die Bürgerversicherung entsteht. Formuliere die politische Streitfrage in einem Satz. Vergleiche deinen Satz mit dem einer anderen Person. Halte anschließend die gemeinsame Streitfrage des Kurses fest.",
           "product": "Die gemeinsame Streitfrage. Sie ist der Ausgangspunkt für deine Rollenarbeit.",
           "materials": [
@@ -15,26 +15,26 @@ window.PLAN = {
           "showRole": false,
           "steps": [
             [
-              10,
-              "Einführung in Szenario und Spielregeln"
+              5,
+              "In Szenario und Spielregeln einsteigen"
             ],
             [
-              8,
-              "Szenario lesen und Streitfrage formulieren"
+              9,
+              "S. 29–30 lesen und die Streitfrage formulieren"
             ],
             [
               5,
               "Streitfragen zu zweit vergleichen"
             ],
             [
-              7,
-              "Gemeinsame Streitfrage festhalten und Rollenlinks öffnen"
+              6,
+              "Eine gemeinsame Streitfrage festhalten und Rollenlinks öffnen"
             ]
           ]
         },
         {
           "title": "Dein Mandat und die erste Beratung vorbereiten",
-          "min": 20,
+          "min": 25,
           "task": "Lies deine Rollenkarte. Lege im PGW-Heft oder auf einem Blatt dein Spielprotokoll an. Schreib den Rollennamen als Überschrift und halte darunter fest, wen du vertrittst, was du erreichen willst und warum. Bewahre das Protokoll bei deinen PGW-Unterlagen auf und bring es zu jeder Doppelstunde mit. Notiere außerdem, welche Frage du der SPD bei der Vorstellung stellen könntest.",
           "product": "Dein Rollenmandat in drei Sätzen und eine mögliche Frage an die SPD.",
           "materials": [
@@ -42,16 +42,16 @@ window.PLAN = {
           ],
           "steps": [
             [
+              10,
+              "Rollenkarte lesen und Schlüsselstellen markieren"
+            ],
+            [
               8,
-              "Rollenkarte lesen"
+              "Mandat in drei Sätzen ins Spielprotokoll schreiben"
             ],
             [
-              6,
-              "Mandat ins Spielprotokoll schreiben"
-            ],
-            [
-              6,
-              "Eine mögliche Forderung und einen Gesprächspartner notieren"
+              7,
+              "Eine Frage an die SPD vorbereiten und passende Gesprächspartner auswählen"
             ]
           ],
           "roleWork": {
@@ -64,15 +64,15 @@ window.PLAN = {
               ],
               "steps": [
                 [
-                  6,
+                  8,
                   "Rollenkarte lesen und Mandat ins Spielprotokoll schreiben"
                 ],
                 [
-                  7,
-                  "Arbeitsabschnitt auf S. 31 und 32 vergleichen"
+                  9,
+                  "Zugewiesenen Paragrafen auf S. 31 und 32 vergleichen"
                 ],
                 [
-                  7,
+                  8,
                   "SPD-intern abstimmen und Kurzbeitrag einmal anspielen"
                 ]
               ]
@@ -86,15 +86,15 @@ window.PLAN = {
               ],
               "steps": [
                 [
-                  6,
+                  8,
                   "Rollenkarte lesen und Mandat ins Spielprotokoll schreiben"
                 ],
                 [
-                  7,
-                  "Arbeitsabschnitt auf S. 31 und 32 vergleichen"
+                  9,
+                  "Zugewiesenen Paragrafen auf S. 31 und 32 vergleichen"
                 ],
                 [
-                  7,
+                  8,
                   "SPD-intern abstimmen und Kurzbeitrag einmal anspielen"
                 ]
               ]
@@ -108,15 +108,15 @@ window.PLAN = {
               ],
               "steps": [
                 [
-                  6,
+                  8,
                   "Rollenkarte lesen und Mandat ins Spielprotokoll schreiben"
                 ],
                 [
-                  7,
-                  "Arbeitsabschnitt auf S. 31 und 32 vergleichen"
+                  9,
+                  "Zugewiesenen Paragrafen auf S. 31 und 32 vergleichen"
                 ],
                 [
-                  7,
+                  8,
                   "SPD-intern abstimmen und Kurzbeitrag einmal anspielen"
                 ]
               ]
@@ -231,19 +231,19 @@ window.PLAN = {
           },
           "steps": [
             [
-              3,
+              2,
               "Vorbereitete Notizen bereitlegen"
             ],
             [
-              4,
+              5,
               "SPD stellt den Entwurf vor und ergänzt"
             ],
             [
-              5,
-              "Absatz lesen und Reaktion oder Frage vorbereiten"
+              6,
+              "Betroffenen Absatz lesen und Reaktion oder Frage vorbereiten"
             ],
             [
-              8,
+              7,
               "Reaktionen hören und einen Einwand festhalten"
             ]
           ]
@@ -280,22 +280,22 @@ window.PLAN = {
       "phases": [
         {
           "title": "Ein Argument für die Fachrunde vorbereiten",
-          "min": 10,
+          "min": 15,
           "task": "Lies in deinem Spielprotokoll deine Forderung aus der letzten Stunde. Prüfe an einem Absatz oder einer Tabellenzeile deiner Zusatzseite, wie du sie begründen kannst. Wenn das Material einen Einwand nahelegt, notiere ihn. Wähle eine Rolle, die du im anschließenden Gespräch gezielt ansprechen willst. Formuliere den Satz, mit dem du deine Forderung im Gespräch eröffnen willst.",
           "product": "Ergänze im Spielprotokoll deinen Beleg mit Seitenzahl und eine Rolle, die du ansprechen willst.",
           "materials": [],
           "roleMaterial": true,
           "steps": [
             [
-              2,
-              "Forderung aus Stunde 1 nachlesen"
+              3,
+              "Forderung aus der letzten Stunde nachlesen und Stationen klären"
             ],
             [
-              5,
+              8,
               "Eine passende Textstelle oder Tabellenzeile prüfen"
             ],
             [
-              3,
+              4,
               "Argument mit Beleg und Gesprächsziel festhalten"
             ]
           ]
@@ -439,7 +439,7 @@ window.PLAN = {
         },
         {
           "title": "Stellungnahme und Ausschussfragen vorbereiten",
-          "min": 35,
+          "min": 30,
           "task": "Lies deine Gesprächsnotizen und den betroffenen Absatz des Entwurfs. Wenn du angehört wirst, schreibe ein Statement für höchstens zwei Minuten: Forderung, ein Beleg und eine erwartete Folge. Wenn du im Ausschuss sitzt, schreibe zwei Fragen zu einer konkreten Regelung und notiere, wem du sie stellen willst.",
           "product": "Halte dein Zweiminutenstatement oder deine zwei Ausschussfragen mit Adressat im Spielprotokoll fest. Bring das Protokoll zur Anhörung mit.",
           "materials": [
@@ -554,12 +554,12 @@ window.PLAN = {
               "Mit Entwurf und eigenen Belegen den Beitrag schreiben"
             ],
             [
-              12,
+              8,
               "Statement zu zweit laut proben oder zwei Fragen gegenseitig prüfen"
             ],
             [
-              6,
-              "Überarbeiten und für die nächste Stunde sichern"
+              5,
+              "Beitrag überarbeiten und für die nächste Stunde sichern"
             ]
           ]
         }
@@ -680,11 +680,11 @@ window.PLAN = {
               "Spielprotokoll öffnen, Beitrag oder Fragen kurz prüfen"
             ],
             [
-              16,
-              "Acht Stellungnahmen à zwei Minuten"
+              20,
+              "Acht Stellungnahmen à höchstens zwei Minuten mit Sprecherwechseln"
             ],
             [
-              19,
+              15,
               "Ausschussfragen und Antworten"
             ],
             [
@@ -736,7 +736,7 @@ window.PLAN = {
       "phases": [
         {
           "title": "Textvorschläge prüfen",
-          "min": 15,
+          "min": 10,
           "task": "Nimm dein Spielprotokoll zur Hand. Lies die Vorschläge oder Streitpunkte, die die Lehrkraft aus Stunde 3 zeigt. Vergleiche den Vorschlag, der deine Rolle betrifft, mit S. 32. Halte fest, welche Formulierung übernommen werden kann und welcher Punkt noch offen ist. Liegt kein Vorschlag vor, nutze den Ausgangsentwurf und den gesicherten Streitpunkt.",
           "product": "Ein prüfbarer Wortlaut und genau eine offene Entscheidung für die Schlussverhandlung.",
           "materials": [
@@ -744,22 +744,22 @@ window.PLAN = {
           ],
           "steps": [
             [
-              3,
+              2,
               "Spielprotokoll und Vorschläge bereitlegen"
             ],
             [
-              7,
-              "Relevanten Vorschlag mit S. 32 vergleichen"
+              5,
+              "Einen relevanten Vorschlag mit S. 32 vergleichen"
             ],
             [
-              5,
+              3,
               "Einen konkreten offenen Punkt für die Verhandlung festhalten"
             ]
           ]
         },
         {
           "title": "Offene Verhandlungen · Teil 2",
-          "min": 10,
+          "min": 15,
           "task": "Entscheide über den einen offenen Punkt. Gib den endgültigen Wortlaut mit Begründung an den Ausschussvorsitz. Wenn du keinen Vorschlag einreichst, halte fest, welche Fassung du unterstützt und warum.",
           "product": "Ein finaler Textvorschlag oder eine abschließende Position.",
           "materials": [
@@ -865,7 +865,11 @@ window.PLAN = {
           },
           "steps": [
             [
-              5,
+              3,
+              "Den offenen Punkt und dein Ziel kurz abgleichen"
+            ],
+            [
+              7,
               "Den offenen Punkt verhandeln"
             ],
             [
