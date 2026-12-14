@@ -156,35 +156,6 @@ function student(room, roleId) {
   poll();
 }
 
-/* ---------- Manual student access ---------- */
-function manualPage(roleId) {
-  const role = courseRoles.find(item => item.id === roleId);
-  if (!role) {
-    mount(h("main", {}, h("h1", {}, P.title),
-      h("p", {}, h("a", {href: "./lehrkraft.html"}, "Lehrkraftansicht öffnen")),
-      h("h2", {}, "Rolle wählen"),
-      h("p", {}, "Wähle die Rolle, die dir zugeteilt wurde. Für einen Live-Raum brauchst du den Link deiner Lehrkraft."),
-      h("ul", {}, courseRoles.map(item => {
-        const url = new URL(location.href);
-        url.search = "";
-        url.searchParams.set("rolle", item.id);
-        return h("li", {}, h("a", {href: url.href}, item.title));
-      }))));
-    return;
-  }
-  const view = h("div");
-  const phaseSelector = h("select", {id: "manual-phase", onchange: () => {
-    clear(view);
-    if (phaseSelector.value) view.append(taskView(phases[Number(phaseSelector.value) - 1], role));
-  }}, h("option", {value:""}, "Phase auswählen"),
-      phases.map((phase, index) => h("option", {value: index + 1},
-        `${phase.di + 1}.${phase.pi + 1} ${phase.p.title}`)));
-  mount(h("main", {}, h("h1", {}, P.title), h("p", {}, role.title),
-    h("section", {}, h("label", {for: "manual-phase"}, "Aktuelle Phase"),
-      h("p", {}, "Wähle die Phase, die deine Lehrkraft ansagt."), phaseSelector), view));
-}
-
-
 function teacher() {
   const pwPage = "https://pgw-planspiel-buergerversicherung.arne-frohwitter.chatgpt.site/lehrkraft-passwort";
   const sessionKey = "pgw:teacher-room";
@@ -326,6 +297,14 @@ function teacher() {
           controls,toggleTimer,h("button",{type:"button",onclick:()=>{projected=false;draw();}},"Projektion beenden")));
         return;
       }
+      const minutesInput = h("input",{id:"timer-minutes",type:"number",inputmode:"numeric",min:1,max:120,step:1,required:true,disabled:busy});
+      const timerForm = h("form",{onsubmit:e=>{
+        e.preventDefault();
+        const duration = minutesInput.valueAsNumber * 60000;
+        if (!minutesInput.checkValidity() || !Number.isInteger(duration)) return;
+        update({phase:state.phase,deadline:running?Date.now()+duration:null,remaining:running?null:duration});
+      }},h("label",{for:"timer-minutes"},"Restzeit in Minuten"),minutesInput,
+        h("button",{type:"submit",disabled:busy},"Zeit übernehmen"));
       const guide = teacherContent?.phases?.[state.phase];
       const privateMaterials = (guide?.materials ?? []).map(index=>teacherContent.materials[index]).filter(Boolean);
       board.append(h("section",{class:"phase-control"},h("h2",{},"Aktuelle Phase"),h("p",{},title),
@@ -333,7 +312,8 @@ function teacher() {
           phases.map(({di,pi,p},index)=>h("option",{value:index,selected:index===state.phase},(di+1)+"."+(pi+1)+" "+p.title))),controls),
         h("section",{},h("h2",{},"Timer"),clock,toggleTimer,
           h("button",{type:"button",disabled:busy,onclick:()=>timer("reset")},"Zurücksetzen"),
-          h("button",{type:"button",onclick:()=>{projected=true;draw();}},"Projektion")),
+          h("button",{type:"button",onclick:()=>{projected=true;draw();}},"Projektion"),
+          timerForm),
         h("section",{},h("h2",{},"Moderation und Materialien"),guide?.guide?h("p",{},guide.guide):null,
           timePlan(phase.p.steps),
           privateMaterials.map(m=>h("p",{},h("a",{href:m.url,target:"_blank",rel:"noopener"},m.title))),
@@ -386,7 +366,9 @@ const room = q.get("raum");
 const role = q.get("rolle");
 if (location.pathname.endsWith("/lehrkraft.html")) teacher();
 else if (room && cfg && backendOk) student(room, role);
-else if (room) mount(h("main", {}, h("h1", {}, P.title), h("p", {}, "Für diese Seite ist kein Live-Dienst eingerichtet."),
-  h("a", {href: cleanUrl() + (role ? "?rolle=" + encodeURIComponent(role) : "")}, "Zur manuellen Phasenwahl")));
-else manualPage(role);
+else if (room) mount(h("main", {}, h("h1", {}, P.title),
+  h("p", {role:"alert"}, "Der Raumdienst ist gerade nicht erreichbar. Versuche es gleich über deinen Rollenlink erneut.")));
+else mount(h("main", {}, h("h1", {}, P.title),
+  h("p", {}, "Öffne den Raum- oder Rollenlink deiner Lehrkraft. Dort erscheint die freigegebene Phase automatisch."),
+  h("p", {}, h("a", {href:"./lehrkraft.html"}, "Lehrkraftansicht öffnen"))));
 })();
